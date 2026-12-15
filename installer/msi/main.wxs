@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*"
+           Name="抖音媒体采集器"
+           Language="2052"
+           Version="1.0.7"
+           Manufacturer="Douyin Collector contributors"
+           UpgradeCode="B7E2C4A1-9D38-4F62-8C15-6A3D2E9F4B70">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Platform="x64"
+             InstallPrivileges="limited"
+             Description="抖音博主作品 / 图集 / 最清晰视频批量采集工具"
+             Comments="DouyinCollector" />
+    <MajorUpgrade DowngradeErrorMessage="已安装更高版本的抖音媒体采集器，请先在“应用和功能”里卸载。" AllowSameVersionUpgrades="yes" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR" />
+    <Icon Id="AppIcon" SourceFile="..\..\build\app.ico" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgramsDir" Name="Programs">
+          <Directory Id="INSTALLDIR" Name="DouyinCollector" />
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="AppMenuDir" Name="抖音媒体采集器">
+          <Component Id="cmpMenu" Guid="5B2F1E77-9C4A-4C8E-9D31-2A7B6F0E3C11">
+            <Shortcut Id="scMenu" Name="抖音媒体采集器"
+                      Description="抖音博主作品 / 图集 / 最清晰视频批量采集工具"
+                      Target="[INSTALLDIR]DouyinCollector.exe" WorkingDirectory="INSTALLDIR" Icon="AppIcon" />
+            <Shortcut Id="scMenuUninst" Name="卸载 抖音媒体采集器"
+                      Description="卸载抖音媒体采集器"
+                      Target="[SystemFolder]msiexec.exe" Arguments="/x [ProductCode]" />
+            <RemoveFolder Id="rfAppMenu" On="uninstall" />
+            <RegistryValue Root="HKCU" Key="Software\DouyinCollector" Name="MenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+      <Directory Id="DesktopFolder">
+        <Component Id="cmpDesktop" Guid="3C7A9D22-6E51-4B3F-8A0C-1D4E5F607182">
+          <Shortcut Id="scDesktop" Name="抖音媒体采集器"
+                    Description="抖音博主作品 / 图集 / 最清晰视频批量采集工具"
+                    Target="[INSTALLDIR]DouyinCollector.exe" WorkingDirectory="INSTALLDIR" Icon="AppIcon" />
+          <RegistryValue Root="HKCU" Key="Software\DouyinCollector" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </Directory>
+
+    <Feature Id="MainFeature" Title="抖音媒体采集器" Level="1"
+             ConfigurableDirectory="INSTALLDIR" Display="expand">
+      <ComponentGroupRef Id="FilesGroup" />
+      <ComponentRef Id="cmpMenu" />
+      <ComponentRef Id="cmpDesktop" />
+    </Feature>
+
+    <UIRef Id="WixUI_InstallDir" />
+    <WixVariable Id="WixUILicenseRtf" Value="license.rtf" />
+  </Product>
+</Wix>
